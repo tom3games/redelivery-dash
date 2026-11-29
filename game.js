@@ -829,6 +829,7 @@ function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of $$('[data-t]')) el.textContent = T(el.dataset.t)
   $('#langLab').textContent = S.lang === 'ja' ? 'EN' : 'JA'
+  $('#bX').setAttribute('aria-label', T('postX')); $('#bTitle').setAttribute('aria-label', T('toTitle'))
   $('#ctrlLine').textContent = isTouch ? T('ctrlSP') : T('ctrlPC')
   $('#keys').textContent = T('tutPC')
   document.title = S.lang === 'ja' ? "再配達はイヤだ！ | DON'T LEAVE, DELIVERY GUY" : "DON'T LEAVE, DELIVERY GUY | 再配達はイヤだ！"
@@ -871,7 +872,6 @@ function boot() {
   on('#bQuit', () => { setPaused(false); titleScene(); go('vTitle') })
   on('#bNext', () => { Snd.sfx('tap'); nextStage() })
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
-  on('#bSave', () => saveImage())
   on('#bX', () => { window.open(xUrl(), '_blank', 'noopener') })
   on('#bTitle', () => { Snd.sfx('tap'); titleScene(); go('vTitle') })
   on('#bLang', () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; store.set('lang', S.lang); applyLang(); if (S.view === 'result') showResultTexts() })

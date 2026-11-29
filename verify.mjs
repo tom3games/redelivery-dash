@@ -63,7 +63,7 @@ const glVariance = p => p.evaluate(() => {
 // window.open をスタブして押す → 開いたURLを分解して確かめる
 const xStub = async (pg, ns, pub, tag) => {
   await pg.evaluate(() => { window.__opened = []; if (!window.__origOpen) window.__origOpen = window.open; window.open = (...a) => { window.__opened.push(a); return null } })
-  const vis = await pg.evaluate(() => { const b = document.querySelector('#bX'), r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), inView: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, clip: b.scrollWidth > b.clientWidth + 1, bg: getComputedStyle(b).backgroundColor, label: b.textContent.trim(), svg: !!b.querySelector('svg path') } })
+  const vis = await pg.evaluate(() => { const b = document.querySelector('#bX'), r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), inView: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, clip: b.scrollWidth > b.clientWidth + 1, bg: getComputedStyle(b).backgroundColor, label: b.getAttribute('aria-label'), svg: !!b.querySelector('svg path') } })
   await pg.click('#bX')
   const r = await pg.evaluate(ns => ({ opened: window.__opened, text: window[ns].xText(), url: window[ns].xUrl() }), ns)
   await pg.evaluate(() => { window.open = window.__origOpen })
@@ -262,7 +262,7 @@ await t('結果発表: 判定は発表まで見せない → 集計のあとハ�
   expect(a.got === '?' && a.drum && b.got === '2' && b.miss === '1' && b.title === 'ギリ在宅' && b.stamp, { a, b }); return b
 })
 await t('結果を画像に保存（1080x1350・ダウンロードされる）', async () => {
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#bSave')])
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.evaluate(() => rd.saveImage())])
   const path = ROOT + '/shots/13-card.png'; await dl.saveAs(path)
   const r = await p.evaluate(async () => { const c = rd.buildCard(); const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data; let s = 0, s2 = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 97) { const v = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; s += v; s2 += v * v; n++ } return { w: c.width, h: c.height, v: Math.round(s2 / n - (s / n) ** 2) } })
   expect(dl.suggestedFilename() === 'redelivery-dash.png' && r.w === 1080 && r.h === 1350 && r.v > 500, r); return { file: dl.suggestedFilename(), ...r }

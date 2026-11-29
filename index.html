@@ -47,7 +47,9 @@ main.view{position:fixed;inset:0;z-index:2;height:100svh;overflow:hidden}
 .btn.ghost::before{display:none}
 .row{display:flex;gap:10px;width:100%}
 .row>.btn{flex:1;min-width:0;padding:0 8px}
-.rBtns .row>.btn.red{flex:1.7}.rBtns .btn{white-space:nowrap}
+.rBtns .row>.btn.red{flex:1}.rBtns .row>#bX{flex:0 0 62px;width:62px;min-height:62px;padding:0}
+.homeIcon{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:50;width:44px;height:40px;border-radius:12px;border:0;background:rgba(34,28,46,.75);box-shadow:inset 0 0 0 2px rgba(255,248,236,.3);color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.homeIcon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rBtns .btn{white-space:nowrap}
 .btn.xpost{background:#000;color:#fff;box-shadow:0 5px 0 #3a3a3a,0 10px 18px rgba(0,0,0,.3)}
 .btn.xpost:active{box-shadow:0 1px 0 #3a3a3a}
 .btn.xpost svg.xl{width:20px;height:20px;fill:#fff;stroke:none}
@@ -195,6 +197,16 @@ html[lang=en] .hanko b{font-size:clamp(14px,4.2vw,18px);line-height:1.05}
   .sRow{padding:3px 8px}.sRows{gap:4px;padding-top:8px}.sNums b{font-size:20px}
   .pad{width:62px;height:62px}.pad svg{width:32px;height:32px}
 }
+@media (max-height:700px) and (orientation:portrait){
+  .sHead{padding:4px 12px}
+  .sRows{gap:3px;padding:6px 10px 2px}
+  .sRow{padding:0 8px}.sRow .it small{display:none}.sRow .tag{padding:1px 6px;font-size:11px}
+  .sMid{padding:2px 12px 0}.sNums b{font-size:17px}.sNums div{padding:2px 8px}
+  .hanko{width:76px;height:76px;border-width:3px}.hanko small{margin-bottom:1px}.hanko b{font-size:15px}
+  html[lang=en] .hanko{width:130px;height:auto;min-height:52px;padding:3px 8px}html[lang=en] .hanko b{font-size:13px}
+  .rLine{font-size:12px;padding-top:2px;min-height:0}
+  .slipCard{padding-bottom:8px}
+}
 @media (max-height:560px) and (orientation:landscape){
   #vTitle{flex-direction:row;justify-content:space-around;padding-top:max(48px,calc(env(safe-area-inset-top) + 40px));padding-bottom:max(20px,calc(calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)) + 14px))}
   .logo .l2{font-size:clamp(52px,19vh,100px)}
@@ -215,9 +227,7 @@ html[lang=en] .hanko b{font-size:clamp(14px,4.2vw,18px);line-height:1.05}
   html[lang=en] .hanko{width:136px;height:auto;min-height:60px}html[lang=en] .hanko b{font-size:14px}
   .rLine{font-size:12px;padding-top:2px}
   .rBtns .btn{min-height:44px;font-size:15px}.rBtns .btn.red{min-height:50px;font-size:17px}
-  .rBtns{display:flex;flex-direction:column;gap:6px}.rBtns .row{display:contents}
-  #bAgain{order:0}#bSave{order:1}#bX{order:2}#bTitle{order:3}
-  .rBtns .btn{min-height:40px}.btn.xpost svg.xl{width:16px;height:16px}
+  .rBtns .btn{min-height:50px}.rBtns .row>#bX{flex-basis:50px;width:50px;min-height:50px}.btn.xpost svg.xl{width:18px;height:18px}
   .hud{right:auto;width:min(40vw,360px)}
   .dBub{top:calc(max(8px,env(safe-area-inset-top)) + 4px);left:auto;right:calc(max(8px,env(safe-area-inset-right)) + 176px);transform:none;animation:none;font-size:15px}
   .pad{width:58px;height:58px}.pad svg{width:30px;height:30px}
@@ -308,14 +318,11 @@ html[lang=en] .hanko b{font-size:clamp(14px,4.2vw,18px);line-height:1.05}
     <div class="rBtns reveal" id="rBtns">
       <div class="row">
         <button id="bAgain" class="btn red" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span data-t="again">もう一回</span></button>
-        <button id="bTitle" class="btn ghost" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span data-t="toTitle">タイトル</span></button>
-      </div>
-      <div class="row">
-        <button id="bSave" class="btn ghost" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="save">画像を保存</span></button>
-        <button id="bX" class="btn xpost" type="button"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg><span data-t="postX">Xでポスト</span></button>
+        <button id="bX" class="btn xpost" type="button" aria-label="Xでポスト"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></button>
       </div>
     </div>
   </div>
+  <button id="bTitle" class="homeIcon" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
 </main>
 
 <script>
@@ -342,7 +349,7 @@ html[lang=en] .hanko b{font-size:clamp(14px,4.2vw,18px);line-height:1.05}
 </script>
 <script src="data.js?v=3"></script>
 <script src="snd.js?v=3"></script>
-<script type="module" src="game.js?v=3"></script>
+<script type="module" src="game.js?v=4"></script>
 <script src="support.js?v=7" data-ja="送料" data-en="the shipping fee"></script>
 </body>
 </html>
