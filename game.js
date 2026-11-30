@@ -829,7 +829,7 @@ function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of $$('[data-t]')) el.textContent = T(el.dataset.t)
   $('#langLab').textContent = S.lang === 'ja' ? 'EN' : 'JA'
-  $('#bX').setAttribute('aria-label', T('postX')); $('#bTitle').setAttribute('aria-label', T('toTitle'))
+  $('#bX').setAttribute('aria-label', T('postX'))
   $('#ctrlLine').textContent = isTouch ? T('ctrlSP') : T('ctrlPC')
   $('#keys').textContent = T('tutPC')
   document.title = S.lang === 'ja' ? "再配達はイヤだ！ | DON'T LEAVE, DELIVERY GUY" : "DON'T LEAVE, DELIVERY GUY | 再配達はイヤだ！"
@@ -873,7 +873,6 @@ function boot() {
   on('#bNext', () => { Snd.sfx('tap'); nextStage() })
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
   on('#bX', () => { window.open(xUrl(), '_blank', 'noopener') })
-  on('#bTitle', () => { Snd.sfx('tap'); titleScene(); go('vTitle') })
   on('#bLang', () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; store.set('lang', S.lang); applyLang(); if (S.view === 'result') showResultTexts() })
   on('#bMute', () => { Snd.setMute(!Snd.muted); S.muted = Snd.muted; $('#icOn').hidden = Snd.muted; $('#icOff').hidden = !Snd.muted; store.set('mute', Snd.muted ? '1' : '0') })
   // 画面のボタン（押した瞬間に反応させる）
